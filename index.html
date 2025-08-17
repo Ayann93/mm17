@@ -1,0 +1,37 @@
+<html>
+  <head>
+    <title>MM App by Ayan</title>
+  <style>
+   *{font-sixe:40px;text-align:center;}
+    body{background-color:orange;}
+    h2{border:solid}
+  </style>
+ </head>
+  <body>
+     <h1>Motivational Message</h1>
+     <form onsubmit={gm()}>
+    <input type="submit"    value="get msg"/>
+     </form>
+<h2 id="msg"/>
+<h2 id="aut"/>
+
+<script>
+   function gm()
+   {
+     event.preventDefault();
+     let msg=document.getElementById("msg");
+     let aut=document.getElementById("aut");
+let url="https://quotes-api-self.vercel.app/quote";
+fetch(url)
+.then(res=>res.json())
+.then(data=>{
+      msg.innerHTML=data.quote;
+      aut.innerHTML=data.author;
+   })
+  .catch(err=>{
+    console.log("issue"+err);
+  });
+  }
+</script>
+ </body>
+</html>
